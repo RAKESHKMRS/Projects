@@ -34,7 +34,7 @@ export const getCategories = async (req:Request, res:Response) : Promise<void> =
         res.json({ success: true, categories });
     } catch (error: any) {
         console.error("getCategories error:", error);
-        res.status(500).json({ success: false, message: error?.message || "Failed to fetch categories" });
+        res.status(500).json({ success: false, message: "Failed to fetch categories" });
     }
 }
 
@@ -47,7 +47,7 @@ export const createCategory = async (req:AuthenticatedRequest, res:Response) : P
         }
 
         const { name } = req.body;
-        if(!name.trim()){
+        if(typeof name !== "string" || !name.trim()){
             res.status(400).json({ success: false, message: "Category name is required" });
             return;
         }
@@ -59,7 +59,7 @@ export const createCategory = async (req:AuthenticatedRequest, res:Response) : P
         res.status(201).json({ success: true, message: "Category created successfully", category });
     } catch (error: any) {
         console.error("getCategories error:", error);
-        res.status(500).json({ success: false, message: error?.message || "Failed to fetch categories" });
+        res.status(500).json({ success: false, message: "Failed to fetch categories" });
     }
 }
 
@@ -74,7 +74,7 @@ export const deleteCategory = async (req:AuthenticatedRequest, res:Response) : P
 
         res.json({ success: true, message: "Category deleted successfully" });
     } catch(error: any) {
-        console.error("deleteCategories error:", error);
-        res.status(500).json({ success: false, message: error?.message || "Failed to delete category" });
+        console.error("getCategories error:", error);
+        res.status(500).json({ success: false, message: "Failed to delete category" });
     }
 }
